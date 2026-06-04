@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="dark"><head><script>(function(w,i,g){w[g]=w[g]||[];if(typeof w[g].push=='function')w[g].push(i)})
+(window,'AW-16959411921','google_tags_first_party');</script><script async="" src="/akgw/"></script>
+			<script>
+				window.dataLayer = window.dataLayer || [];
+				function gtag(){dataLayer.push(arguments);}
+				gtag('js', new Date());
+				gtag('set', 'developer_id.dYzg1YT', true);
+				gtag('config', 'AW-16959411921');
+			</script>
+			
+  <script type="module" src="/@vite/client"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon_atoms.ico" type="image/x-icon">
+    <title>Grid | Přihláška na server</title>
+    <style>@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap");
+:root { --bg-primary: #07070d; --bg-secondary: #0d0d16; --bg-card: rgba(16, 16, 32, 0.7); --bg-card-solid: #101020; --bg-input: rgba(12, 12, 24, 0.8); --bg-hover: rgba(0, 255, 136, 0.03); --text-primary: #eaeaf2; --text-secondary: #a0a0c0; --text-muted: #5a5a80; --accent: #00ff88; --accent-dim: #00d974; --accent-glow: rgba(0, 255, 136, 0.15); --accent-glow-strong: rgba(0, 255, 136, 0.35); --accent-purple: #a855f7; --accent-purple-dim: #9333ea; --accent-purple-glow: rgba(168, 85, 247, 0.15); --border: rgba(255, 255, 255, 0.06); --border-hover: rgba(0, 255, 136, 0.25); --border-focus: #00ff88; --error: #f43f5e; --error-bg: rgba(244, 63, 94, 0.08); --success: #00ff88; --radius: 16px; --radius-sm: 10px; --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1); --shadow-card: 0 8px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--border); --shadow-glow: 0 0 40px var(--accent-glow), 0 0 80px rgba(0, 255, 136, 0.05); }
+[data-theme="light"] { --bg-primary: #f4f5f8; --bg-secondary: #ffffff; --bg-card: rgba(255, 255, 255, 0.9); --bg-card-solid: #ffffff; --bg-input: #f0f1f5; --bg-hover: rgba(0, 180, 100, 0.04); --text-primary: #111827; --text-secondary: #4b5563; --text-muted: #9ca3af; --accent: #059669; --accent-dim: #047857; --accent-glow: rgba(5, 150, 105, 0.12); --accent-glow-strong: rgba(5, 150, 105, 0.25); --accent-purple: #7c3aed; --accent-purple-dim: #6d28d9; --accent-purple-glow: rgba(124, 58, 237, 0.1); --border: rgba(0, 0, 0, 0.08); --border-hover: rgba(5, 150, 105, 0.3); --border-focus: #059669; --error: #dc2626; --error-bg: rgba(220, 38, 38, 0.06); --success: #059669; --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.06), 0 0 0 1px var(--border); --shadow-glow: 0 0 30px var(--accent-glow); }
+* { margin: 0px; padding: 0px; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg-primary); color: var(--text-primary); min-height: 100vh; line-height: 1.65; font-size: 15px; transition: background var(--transition), color var(--transition); overflow-x: hidden; }
+body::before { content: ""; position: fixed; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(at 20% 20%, rgba(0, 255, 136, 0.04) 0%, transparent 50%), radial-gradient(at 80% 80%, rgba(168, 85, 247, 0.03) 0%, transparent 50%); pointer-events: none; z-index: 0; animation: 30s ease-in-out 0s infinite alternate none running ambientDrift; }
+[data-theme="light"] body::before { background: radial-gradient(at 20% 20%, rgba(5, 150, 105, 0.05) 0%, transparent 50%), radial-gradient(at 80% 80%, rgba(124, 58, 237, 0.04) 0%, transparent 50%); }
+@keyframes ambientDrift { 
+  0% { transform: translate(0px, 0px) rotate(0deg); }
+  100% { transform: translate(2%, 2%) rotate(1deg); }
+}
+body::after { content: ""; position: fixed; top: 0px; left: 0px; width: 100%; height: 100%; background-image: linear-gradient(rgba(255, 255, 255, 0.016) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.016) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; z-index: 0; }
+[data-theme="light"] body::after { background-image: linear-gradient(rgba(0, 0, 0, 0.024) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 0, 0, 0.024) 1px, transparent 1px); }
+.theme-toggle { position: fixed; top: 24px; right: 24px; z-index: 1000; background: var(--bg-card-solid); border: 1px solid var(--border); border-radius: 50px; padding: 10px 18px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all var(--transition); backdrop-filter: blur(12px); }
+.theme-toggle:hover { border-color: var(--border-hover); box-shadow: 0 4px 20px var(--accent-glow); transform: translateY(-1px); }
+.theme-toggle .toggle-icon { width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; }
+.theme-toggle .toggle-icon svg { width: 16px; height: 16px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: all var(--transition); }
+.theme-toggle .label { font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1.2px; font-family: "JetBrains Mono", monospace; }
+.download-btn { position: fixed; top: 24px; left: 24px; z-index: 1000; background: var(--bg-card-solid); border: 1px solid var(--border); border-radius: 50px; padding: 10px 18px; cursor: pointer; display: flex; align-items: center; gap: 10px; color: var(--text-secondary); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px; font-family: "JetBrains Mono", monospace; transition: all var(--transition); backdrop-filter: blur(12px); }
+.download-btn:hover { border-color: var(--accent-purple); color: var(--accent-purple); box-shadow: 0 4px 20px var(--accent-purple-glow); transform: translateY(-1px); }
+.download-btn .dl-icon { width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; }
+.download-btn .dl-icon svg { width: 14px; height: 14px; fill: none; stroke: currentcolor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.container { position: relative; z-index: 1; max-width: 680px; margin: 0px auto; padding: 60px 24px 80px; }
+.header { text-align: center; margin-bottom: 56px; padding-top: 40px; }
+.server-logo { width: 100px; height: 100px; border-radius: 24px; margin: 0px auto 28px; display: block; border: 2px solid var(--border); box-shadow: var(--shadow-glow); transition: all var(--transition); object-fit: cover; background: var(--bg-secondary); }
+.server-logo:hover { transform: scale(1.03) rotate(1deg); box-shadow: 0 0 50px var(--accent-glow-strong); }
+.header h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 700; background-image: ; background-position-x: ; background-position-y: ; background-size: ; background-repeat: ; background-attachment: ; background-origin: ; background-color: ; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 10px; letter-spacing: -1px; }
+.header .subtitle { font-size: 1.05rem; color: var(--text-muted); font-weight: 400; letter-spacing: 0.3px; }
+.header .subtitle span { color: var(--text-secondary); font-weight: 500; }
+.form-section { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px; margin-bottom: 20px; transition: all var(--transition); position: relative; backdrop-filter: blur(16px); }
+.form-section::before { content: ""; position: absolute; top: 0px; left: 24px; right: 24px; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), var(--accent-purple), transparent); opacity: 0; transition: opacity var(--transition); }
+.form-section:hover { border-color: var(--border-hover); box-shadow: var(--shadow-card); }
+.form-section:hover::before { opacity: 0.6; }
+.section-header { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+.section-number { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; color: var(--accent); width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1.5px solid var(--accent); background: rgba(0, 255, 136, 0.06); }
+[data-theme="light"] .section-number { background: rgba(5, 150, 105, 0.08); }
+.section-title { font-family: "Space Grotesk", sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--text-primary); letter-spacing: -0.3px; }
+.form-group { margin-bottom: 22px; }
+.form-group:last-child { margin-bottom: 0px; }
+label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 8px; letter-spacing: 0.2px; }
+label .required { color: var(--accent); margin-left: 2px; font-weight: 700; }
+input[type="text"], input[type="number"], textarea, select { width: 100%; padding: 14px 18px; background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text-primary); font-size: 0.92rem; font-family: Inter, sans-serif; transition: all var(--transition); outline: none; letter-spacing: 0.1px; }
+input[type="text"]:hover, input[type="number"]:hover, textarea:hover, select:hover { border-color: var(--border-hover); }
+input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px var(--accent-glow), 0 0 20px var(--accent-glow); background: var(--bg-hover); }
+input[type="text"]::placeholder, input[type="number"]::placeholder, textarea::placeholder { color: var(--text-muted); font-weight: 400; }
+textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='none' stroke='%23a0a0c0' stroke-width='1.5' stroke-linecap='round' d='M1 1l4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 18px center; padding-right: 44px; }
+.radio-group { display: flex; gap: 12px; flex-wrap: wrap; }
+.radio-option { display: flex; align-items: center; gap: 12px; padding: 14px 22px; background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; transition: all var(--transition); flex: 1 1 0%; min-width: 120px; }
+.radio-option:hover { border-color: var(--border-hover); background: var(--bg-hover); }
+.radio-option input[type="radio"] { appearance: none; width: 18px; height: 18px; border: 2px solid var(--border); border-radius: 50%; transition: all var(--transition); position: relative; cursor: pointer; flex-shrink: 0; }
+.radio-option input[type="radio"]:checked { border-color: var(--accent); box-shadow: inset 0 0 0 4px var(--accent), 0 0 8px var(--accent-glow); }
+.radio-option:has(input:checked) { border-color: var(--accent); background: var(--bg-hover); box-shadow: 0 0 16px var(--accent-glow); }
+.radio-option span { font-size: 0.9rem; color: var(--text-primary); font-weight: 500; }
+.checkbox-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.checkbox-option { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; transition: all var(--transition); }
+.checkbox-option:hover { border-color: rgba(168, 85, 247, 0.3); background: rgba(168, 85, 247, 0.03); }
+.checkbox-option input[type="checkbox"] { appearance: none; width: 18px; height: 18px; border: 2px solid var(--border); border-radius: 5px; transition: all var(--transition); position: relative; cursor: pointer; flex-shrink: 0; }
+.checkbox-option input[type="checkbox"]:checked { border-color: var(--accent-purple); background: var(--accent-purple); box-shadow: 0 0 8px var(--accent-purple-glow); }
+.checkbox-option input[type="checkbox"]:checked::after { content: ""; position: absolute; top: 3px; left: 6px; width: 4px; height: 8px; border-style: solid; border-color: rgb(255, 255, 255); border-image: initial; border-width: 0px 2px 2px 0px; transform: rotate(45deg); }
+.checkbox-option:has(input:checked) { border-color: var(--accent-purple); background: rgba(168, 85, 247, 0.05); box-shadow: 0 0 16px var(--accent-purple-glow); }
+.checkbox-option span { font-size: 0.88rem; color: var(--text-primary); font-weight: 500; }
+.submit-btn { width: 100%; padding: 18px 32px; background: linear-gradient(135deg, var(--accent), var(--accent-dim)); border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; border-radius: var(--radius-sm); color: rgb(7, 7, 13); font-family: "Space Grotesk", sans-serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; cursor: pointer; transition: all var(--transition); position: relative; overflow: hidden; margin-top: 28px; }
+.submit-btn::after { content: ""; position: absolute; top: 0px; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent); transition: left 0.6s; }
+.submit-btn:hover::after { left: 100%; }
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px var(--accent-glow-strong), 0 0 0 1px var(--accent); }
+.submit-btn:active { transform: translateY(0px); }
+.submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+.modal-overlay { display: none; position: fixed; top: 0px; left: 0px; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
+.modal-overlay.active { display: flex; animation: 0.2s ease 0s 1 normal none running fadeIn; }
+.modal { background: var(--bg-card-solid); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px; max-width: 480px; width: 100%; position: relative; animation: 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0s 1 normal none running modalSlide; box-shadow: rgba(0, 0, 0, 0.5) 0px 24px 80px; }
+.modal-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--error-bg); border: 1px solid rgba(244, 63, 94, 0.2); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+.modal-icon svg { width: 24px; height: 24px; stroke: var(--error); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.modal-title { font-family: "Space Grotesk", sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--text-primary); margin-bottom: 16px; }
+.modal-text { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px; padding: 16px 20px; background: var(--error-bg); border-radius: var(--radius-sm); border-left: 3px solid var(--error); }
+.modal-text strong { color: var(--text-primary); }
+.modal-note { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 24px; line-height: 1.5; }
+.modal-actions { display: flex; gap: 12px; justify-content: flex-end; }
+.modal-btn { padding: 12px 24px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all var(--transition); border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; font-family: Inter, sans-serif; letter-spacing: 0.2px; }
+.modal-btn.cancel { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+.modal-btn.cancel:hover { border-color: var(--text-muted); color: var(--text-secondary); }
+.modal-btn.confirm { background: var(--accent); color: rgb(7, 7, 13); font-weight: 700; }
+.modal-btn.confirm:hover { box-shadow: 0 4px 16px var(--accent-glow-strong); transform: translateY(-1px); }
+.success-screen { display: none; text-align: center; padding: 80px 20px; animation: 0.5s ease 0s 1 normal none running fadeIn; }
+.success-screen.active { display: block; }
+.success-icon { width: 80px; height: 80px; margin: 0px auto 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(0, 255, 136, 0.1); border: 2px solid var(--accent); animation: 3s ease 0s infinite normal none running successPulse; }
+.success-icon svg { width: 36px; height: 36px; stroke: var(--accent); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.success-screen h2 { font-family: "Space Grotesk", sans-serif; font-size: 1.8rem; font-weight: 700; color: var(--text-primary); margin-bottom: 12px; letter-spacing: -0.5px; }
+.success-screen p { font-size: 1rem; color: var(--text-secondary); max-width: 380px; margin: 0px auto; line-height: 1.7; }
+.error-msg { color: var(--error); font-size: 0.78rem; margin-top: 6px; display: none; font-weight: 500; }
+.form-group.error input, .form-group.error textarea, .form-group.error select { border-color: var(--error); box-shadow: 0 0 0 3px var(--error-bg); }
+.form-group.error .radio-group .radio-option, .form-group.error .checkbox-group .checkbox-option { border-color: rgba(244, 63, 94, 0.3); }
+.form-group.error .error-msg { display: block; }
+@keyframes fadeIn { 
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes modalSlide { 
+  0% { opacity: 0; transform: translateY(16px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0px) scale(1); }
+}
+@keyframes successPulse { 
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  50% { box-shadow: transparent 0px 0px 0px 12px; }
+}
+@keyframes spin { 
+  100% { transform: rotate(360deg); }
+}
+.spinner { display: inline-block; width: 16px; height: 16px; border-width: 2px; border-style: solid; border-color: rgb(7, 7, 13) rgba(7, 7, 13, 0.2) rgba(7, 7, 13, 0.2); border-image: initial; border-radius: 50%; animation: 0.7s linear 0s infinite normal none running spin; margin-right: 8px; vertical-align: middle; }
+.footer-note { text-align: center; margin-top: 32px; font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.3px; }
+@media (max-width: 640px) {
+  .container { padding: 40px 16px 60px; }
+  .header { padding-top: 60px; margin-bottom: 40px; }
+  .form-section { padding: 24px 20px; border-radius: 14px; }
+  .radio-group { flex-direction: column; }
+  .checkbox-group { grid-template-columns: 1fr; }
+  .theme-toggle { top: 14px; right: 14px; padding: 8px 14px; }
+  .theme-toggle .label { display: none; }
+  .download-btn { top: 14px; left: 14px; padding: 8px 14px; }
+  .download-btn .dl-label { display: none; }
+  .modal { padding: 28px 24px; }
+  .modal-actions { flex-direction: column-reverse; }
+  .modal-btn { width: 100%; text-align: center; }
+}
+</style>
+<style id="custom-cursor" type="text/css">body button, body [type='button'], body input[type='reset'], body input[type='submit'], body [role="button"], ::-webkit-search-cancel-button, ::-webkit-search-decoration, ::-webkit-scrollbar-button, ::-webkit-file-upload-button, [role^=button], .cc_pointer, [type="search"]::-webkit-search-cancel-button, a, select, [type="search"]::-webkit-search-decoration, .paper-button, .ytp-progress-bar-container, input[type=submit], :link, :visited, a > *, img,  ::-webkit-scrollbar-button, .ogdlpmhglpejoiomcodnpjnfgcpmgale_pointer, ::-webkit-file-upload-button, .ytp-volume-panel, #myogdlpmhglpejoiomcodnpjnfgcpmgale .icon, body .custom-cursor-on-hover {cursor: url("data:image/png;base64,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") 6 1, pointer !important;} html,body,body select,body .custom-cursor-default-hover {cursor: url("data:image/png;base64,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") 1 4, auto !important;}</style><script src="https://unpkg.com/tw-to-css@0.0.12/dist/cdn.min.js"></script><style id="mgx-editable-styles">
+    [data-mgx-editing] {
+      outline: 2px solid #00000000 !important; 
+    }
+    
+    [data-mgx-editing]:focus {
+      outline: 2px solid #00000000 !important;
+    }
+  </style></head>
+
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Přepnout téma">
+        <span class="toggle-icon">
+            <svg id="themeIconMoon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="display: block;">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg id="themeIconSun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="display: none;">
+                <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+        </span>
+        <span class="label">Dark</span>
+    </button>
+
+    <!-- Download Button -->
+    
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <img src="https://mgx-backend-cdn.metadl.com/generate/images/1314013/2026-06-04/p4mumpycahwa/grid-server-logo.png" alt="Grid Server Logo" class="server-logo" id="serverLogo">
+            <h1>GRID</h1>
+            <p class="subtitle">Přihláška na <span>Minecraft server</span></p>
+        </div>
+
+        <!-- Form -->
+        <form id="gridForm" novalidate="">
+            <!-- Section 1: Identifikace & Kontakt -->
+            <div class="form-section">
+                <div class="section-header">
+                    <span class="section-number">1</span>
+                    <h2 class="section-title">Identifikace a Kontakt</h2>
+                </div>
+
+                <div class="form-group">
+                    <label for="nick">Tvůj herní Nick <span class="required">*</span></label>
+                    <input type="text" id="nick" placeholder="Přesné jméno v Minecraftu" required="">
+                    <span class="error-msg">Vyplň prosím svůj herní nick</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="discord" class="custom-cursor-default-hover">Discord / Kontakt <span class="required">*</span></label>
+                    <input type="text" id="discord" placeholder="Např. username nebo jiný kontakt" required="">
+                    <span class="error-msg">Vyplň prosím kontakt</span>
+                </div>
+
+                <div class="form-group" id="mcAccountGroup">
+                    <label>Máš originální Minecraft účet? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-option custom-cursor-on-hover">
+                            <input type="radio" name="mcAccount" value="Ano">
+                            <span>Ano</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="mcAccount" value="Ne">
+                            <span>Ne</span>
+                        </label>
+                    </div>
+                    <span class="error-msg">Vyber prosím jednu z možností</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Kolik ti je let? <span class="required">*</span></label>
+                    <input type="number" id="age" placeholder="Tvůj věk" min="1" max="99" required="">
+                    <span class="error-msg">Vyplň prosím svůj věk</span>
+                </div>
+            </div>
+
+            <!-- Section 2: Motivace & Aktivita -->
+            <div class="form-section">
+                <div class="section-header">
+                    <span class="section-number">2</span>
+                    <h2 class="section-title">Motivace a Aktivita</h2>
+                </div>
+
+                <div class="form-group">
+                    <label>Co tě v Minecraftu baví nejvíc?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="activity" value="Stavění">
+                            <span>Stavění</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="activity" value="Redstone a automatizace">
+                            <span>Redstone a automatizace</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="activity" value="Průzkum a boj">
+                            <span>Průzkum a boj</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="activity" value="Obchodování a ekonomika">
+                            <span>Obchodování a ekonomika</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="plan">Jaký máš plán na Gridu? <span class="required">*</span></label>
+                    <textarea id="plan" placeholder="Co bys chtěl/a postavit nebo dokázat na serveru?" required=""></textarea>
+                    <span class="error-msg">Napiš nám prosím svůj plán</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="frequency" class="custom-cursor-default-hover">Jak často tě na serveru uvidíme?</label>
+                    <select id="frequency">
+                        <option value="Denně">Denně</option>
+                        <option value="Párkrát do týdne" selected="">Párkrát do týdne</option>
+                        <option value="Hlavně o víkendech">Hlavně o víkendech</option>
+                        <option value="Nepravidelně">Nepravidelně</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Section 3: Komunita & Pravidla -->
+            <div class="form-section">
+                <div class="section-header">
+                    <span class="section-number">3</span>
+                    <h2 class="section-title">Komunita a Pravidla</h2>
+                </div>
+
+                <div class="form-group">
+                    <label for="community">Znáš už někoho z Grid komunity? Pokud ano, koho?</label>
+                    <input type="text" id="community" placeholder="Nepovinné – napiš nick kamaráda">
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="submit-btn">Odeslat přihlášku</button>
+        </form>
+
+        <!-- Success Screen -->
+        <div class="success-screen" id="successScreen">
+            <div class="success-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+            <h2>Přihláška odeslána</h2>
+            <p>Díky za zájem o Grid! Brzy se ti ozveme na Discordu. Připrav se na dobrodružství.</p>
+        </div>
+
+        <p class="footer-note">Grid Server — Soukromý Minecraft svět</p>
+    </div>
+
+    <!-- Rules Confirmation Modal -->
+    <div class="modal-overlay" id="rulesModal">
+        <div class="modal">
+            <div class="modal-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+            </div>
+            <div class="modal-title">Pravidla serveru Grid</div>
+            <div class="modal-text">
+                Na serveru platí <strong>nulová tolerance</strong> pro griefing, kradení, cheaty a x-ray. 
+                Beru to na vědomí a souhlasím s <strong>okamžitým banem</strong> při porušení těchto pravidel.
+            </div>
+            <p class="modal-note">
+                Kliknutím na "Souhlasím a odesílám" potvrzuješ, že jsi přečetl/a a akceptuješ pravidla serveru.
+            </p>
+            <div class="modal-actions">
+                <button class="modal-btn cancel" id="cancelRules" type="button">Zrušit</button>
+                <button class="modal-btn confirm" id="confirmRules" type="button">Souhlasím a odesílám</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript" crossorigin="anonymous" src="https://ingest.atoms.dev/static/surveys.js?v=1.358.1"></script><script type="text/javascript" crossorigin="anonymous" src="https://ingest.atoms.dev/static/posthog-recorder.js?v=1.358.1"></script><script type="text/javascript" crossorigin="anonymous" src="https://ingest.atoms.dev/array/phc_ilZmiI4RISsYnz9Plli29EXiDdp7mYPhalCvR03GiJc/config.js"></script><script type="text/javascript" crossorigin="anonymous" src="https://ingest.atoms.dev/static/dead-clicks-autocapture.js?v=1.358.1"></script><script type="text/javascript" crossorigin="anonymous" src="https://ingest.atoms.dev/static/web-vitals.js?v=1.358.1"></script><script>
+// Theme Toggle
+const themeToggle = document.getElementById('themeToggle');
+const themeIconMoon = document.getElementById('themeIconMoon');
+const themeIconSun = document.getElementById('themeIconSun');
+
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('grid-theme', theme);
+  if (themeToggle) {
+    const label = themeToggle.querySelector('.label');
+    if (theme === 'dark') {
+      if (themeIconMoon) themeIconMoon.style.display = 'block';
+      if (themeIconSun) themeIconSun.style.display = 'none';
+      if (label) label.textContent = 'Dark';
+    } else {
+      if (themeIconMoon) themeIconMoon.style.display = 'none';
+      if (themeIconSun) themeIconSun.style.display = 'block';
+      if (label) label.textContent = 'Light';
+    }
+  }
+}
+
+const savedTheme = localStorage.getItem('grid-theme') || 'dark';
+setTheme(savedTheme);
+
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    setTheme(current === 'dark' ? 'light' : 'dark');
+  });
+}
+
+// Form Submission
+const form = document.getElementById('gridForm');
+const modal = document.getElementById('rulesModal');
+const confirmBtn = document.getElementById('confirmRules');
+const cancelBtn = document.getElementById('cancelRules');
+const successScreen = document.getElementById('successScreen');
+
+const WEBHOOK_URL = 'https://discord.com/api/webhooks/1512160475670909001/8juTh2ZaQjeJmLKGpgAoGxijPjV95UdnghfQw_aMp5XgUxE4HdVcky2qBfOlpmnwSfZH';
+
+function validateForm() {
+  let valid = true;
+  document.querySelectorAll('.form-group.error').forEach(el => el.classList.remove('error'));
+  
+  const nick = document.getElementById('nick');
+  if (!nick.value.trim()) { nick.closest('.form-group').classList.add('error'); valid = false; }
+  
+  const discord = document.getElementById('discord');
+  if (!discord.value.trim()) { discord.closest('.form-group').classList.add('error'); valid = false; }
+  
+  const mcAccount = document.querySelector('input[name="mcAccount"]:checked');
+  if (!mcAccount) { document.getElementById('mcAccountGroup').classList.add('error'); valid = false; }
+  
+  const age = document.getElementById('age');
+  if (!age.value || age.value < 1) { age.closest('.form-group').classList.add('error'); valid = false; }
+  
+  const plan = document.getElementById('plan');
+  if (!plan.value.trim()) { plan.closest('.form-group').classList.add('error'); valid = false; }
+  
+  return valid;
+}
+
+if (form) {
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (validateForm()) {
+      modal.classList.add('active');
+    }
+  });
+}
+
+if (cancelBtn) {
+  cancelBtn.addEventListener('click', () => {
+    modal.classList.remove('active');
+  });
+}
+
+if (modal) {
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('active');
+  });
+}
+
+if (confirmBtn) {
+  confirmBtn.addEventListener('click', async () => {
+    modal.classList.remove('active');
+    const submitBtn = form.querySelector('.submit-btn');
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span class="spinner"></span> Odesílám...';
+    
+    const nick = document.getElementById('nick').value;
+    const discord_contact = document.getElementById('discord').value;
+    const mcAccount = document.querySelector('input[name="mcAccount"]:checked').value;
+    const age = document.getElementById('age').value;
+    
+    const activities = [];
+    document.querySelectorAll('input[name="activity"]:checked').forEach(cb => activities.push(cb.value));
+    
+    const plan = document.getElementById('plan').value;
+    const frequency = document.getElementById('frequency').value;
+    const community = document.getElementById('community').value || 'Nikoho neznam';
+    
+    const embed = {
+      title: 'Nova prihlaska na Grid',
+      color: 0x00ff88,
+      fields: [
+        { name: 'Nick', value: nick, inline: true },
+        { name: 'Discord/Kontakt', value: discord_contact, inline: true },
+        { name: 'Originalni ucet', value: mcAccount, inline: true },
+        { name: 'Vek', value: age + ' let', inline: true },
+        { name: 'Aktivity', value: activities.length > 0 ? activities.join(', ') : 'Neuvedeno', inline: false },
+        { name: 'Plan na Gridu', value: plan, inline: false },
+        { name: 'Aktivita', value: frequency, inline: true },
+        { name: 'Zna z komunity', value: community, inline: true }
+      ],
+      footer: { text: 'Grid Server - Prihlaska' },
+      timestamp: new Date().toISOString()
+    };
+    
+    try {
+      const response = await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ embeds: [embed] })
+      });
+      
+      if (response.ok || response.status === 204) {
+        form.style.display = 'none';
+        document.querySelectorAll('.form-section').forEach(s => s.style.display = 'none');
+        document.querySelector('.footer-note').style.display = 'none';
+        successScreen.classList.add('active');
+      } else {
+        throw new Error('Webhook error: ' + response.status);
+      }
+    } catch (error) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'ODESLAT PRIHLASKU';
+      alert('Chyba pri odesilani prihlasky. Zkus to prosim znovu nebo kontaktuj admina.');
+    }
+  });
+}
+</script>
+<script src="https://public-frontend-cos.metadl.com/commonfile/appPlugins-atoms-prod-1780294710445.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script><div id="mgx-shadow-host"></div>
+
+</body></html>
